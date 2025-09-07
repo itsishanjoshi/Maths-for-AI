@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Math Funbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- MathJax for LaTeX rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f4f6;
+      transition: background-color 0.5s ease-in-out;
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .slide.active {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-content {
+      background-color: white;
+      padding: 3rem;
+      border-radius: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .button-nav {
+      background-color: #4f46e5;
+      color: white;
+      padding: 0.75rem 2.5rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .button-nav:hover {
+      background-color: #4338ca;
+      transform: translateY(-2px);
+    }
+
+    .button-nav:disabled {
+      background-color: #a5b4fc;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .math {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.25rem;
+      color: #1e40af;
+      font-style: italic;
+      text-align: center;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+  <div class="relative w-full max-w-4xl mx-auto py-12">
+    <div id="slides-container" class="relative">
+
+      <!-- Introductory Slide -->
+      <div id="intro-slide" class="slide active">
+        <div class="slide-content text-center">
+          <h1 class="text-6xl font-extrabold text-indigo-700 mb-6">Preliminary Mathematics for AI</h1>
+          <p class="text-2xl text-gray-700 mb-10 italic">A Crash Course prepared by <span class="font-semibold">Ishan Joshi</span></p>
+          <div class="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-6">
+            <img src="https://datasciencedojo.com/wp-content/uploads/AI-meme-3.png.webp" alt="AI Meme 1" class="w-64 rounded-xl shadow-lg">
+            <img src="https://www.webopedia.com/wp-content/uploads/2024/10/AI-meme-generator.webp" alt="AI Meme 2" class="w-64 rounded-xl shadow-lg">
+          </div>
+          <p class="text-sm text-gray-500 mt-6">"Because even AI needs a little math magic ✨"</p>
+        </div>
+      </div>
+
+      <!-- Slide 1: Linear Algebra -->
+      <div id="slide1" class="slide">
+        <div class="slide-content text-center">
+          <h1 class="text-5xl font-extrabold text-gray-900 mb-6">Linear Algebra: The Data Crew</h1>
+          <p class="text-xl text-gray-600 mb-8">This is where your data lives. Think of it as the ultimate organizer for all your numbers.</p>
+          <div class="flex flex-col md:flex-row items-center justify-around space-y-8 md:space-y-0 md:space-x-8">
+            <div class="flex-1 p-6 bg-purple-50 rounded-xl shadow-inner border border-purple-200">
+              <h2 class="text-3xl font-bold text-gray-800 mb-3">Vectors & Matrices</h2>
+              <p class="text-gray-700 leading-relaxed mb-4">A <strong>vector</strong> is just a single column of numbers (one data point). A <strong>matrix</strong> is a whole grid of them (your entire dataset). Your model is just a wizard performing matrix magic!</p>
+              <p class="math">\( v = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix} \)</p>
+              <p class="math">\( A = \begin{pmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{m1} & \cdots & a_{mn} \end{pmatrix} \)</p>
+              <img src="https://i.redd.it/mnhk2k7ldbg61.jpg" alt="Vector and Matrix illustration" class="mx-auto mt-4 rounded-lg shadow-md">
+            </div>
+            <div class="flex-1 p-6 bg-purple-50 rounded-xl shadow-inner border border-purple-200">
+              <h2 class="text-3xl font-bold text-gray-800 mb-3">Dot Product</h2>
+              <p class="text-gray-700 leading-relaxed mb-4">The <strong>dot product</strong> is how we measure similarity between vectors. It tells us how much two vectors "agree" with each other. It's like a math handshake.</p>
+              <p class="math">\( a \cdot b = \sum_{i=1}^{n} a_i b_i \)</p>
+              <p class="text-sm italic text-gray-500 mt-4">
+                "The dot product is just a handshake. The matrix is a hug."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Slide 2: Calculus -->
+      <div id="slide2" class="slide">
+        <div class="slide-content text-center">
+          <h1 class="text-5xl font-extrabold text-gray-900 mb-6">Calculus: The GPS for Your Model</h1>
+          <p class="text-xl text-gray-600 mb-8">This is how your model figures out where to go to get smarter. It's all about finding the right direction.</p>
+          <div class="p-6 bg-yellow-50 rounded-xl shadow-inner border border-yellow-200">
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">Derivatives & Gradients</h2>
+            <p class="text-gray-700 leading-relaxed mb-4">A <strong>derivative</strong> is the slope of a line at one single point. It tells you which way is "up" or "down". The <strong>gradient</strong> is just a collection of all these slopes for a multi-variable function. It points in the direction of steepest ascent.</p>
+            <p class="math">\( f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} \)</p>
+            <p class="math">\( \nabla f = \begin{pmatrix} \frac{\partial f}{\partial x_1} \\ \vdots \\ \frac{\partial f}{\partial x_n} \end{pmatrix} \)</p>
+            <img src="https://scontent.fdel27-1.fna.fbcdn.net/v/t1.6435-9/116339118_3079954355433272_8011449270402411785_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=sjaYfw-VTHUQ7kNvwFkmAH9&_nc_oc=Admr6uvn5kxlUScU38M7ty9B8sJD6WEX-grFn3aOaWp_ht9tqvsNwn5btfMTOLF2eH5hmWTTeipABJKZQ_njIWVG&_nc_zt=23&_nc_ht=scontent.fdel27-1.fna&_nc_gid=byshW_cSz5BMXLRxzYwRwA&oh=00_AfZH8nx6BFbyelx4FNvEHatlsnZ33yxHREyE7PnCUAfUiw&oe=68E50275" alt="Derivative and Gradient illustration" class="mx-auto mt-4 rounded-lg shadow-md">
+            <p class="text-sm italic text-gray-500 mt-4">
+              "When you're trying to find the perfect path to the bottom of the hill, the gradient is your guide."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Probability and Statistics -->
+      <div id="slide3" class="slide">
+        <div class="slide-content text-center">
+          <h1 class="text-5xl font-extrabold text-gray-900 mb-6">Probability & Statistics: The Crystal Ball</h1>
+          <p class="text-xl text-gray-600 mb-8">AI loves to guess, and these concepts help it guess correctly. This is the science of dealing with chance.</p>
+          <div class="flex flex-col md:flex-row items-center justify-around space-y-8 md:space-y-0 md:space-x-8">
+            <div class="flex-1 p-6 bg-blue-50 rounded-xl shadow-inner border border-blue-200">
+              <h2 class="text-3xl font-bold text-gray-800 mb-3">Normal Distribution</h2>
+              <p class="text-gray-700 leading-relaxed mb-4">The famous "bell curve." Most data in the world (like human height or exam scores) follows this pattern. It's a cornerstone for understanding data.</p>
+              <p class="math">\( f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} \)</p>
+              <img src="https://images7.memedroid.com/images/UPLOADED540/674f63382bbc3.webp" alt="Normal Distribution bell curve" class="mx-auto mt-4 rounded-lg shadow-md">
+            </div>
+            <div class="flex-1 p-6 bg-blue-50 rounded-xl shadow-inner border border-blue-200">
+              <h2 class="text-3xl font-bold text-gray-800 mb-3">Bayes' Theorem</h2>
+              <p class="text-gray-700 leading-relaxed mb-4">This is how we update our beliefs with new evidence. For example: what's the probability a user likes a movie, given they liked another one? It's the logic behind many filters and classifiers.</p>
+              <p class="math">\( P(A|B) = \frac{P(B|A)P(A)}{P(B)} \)</p>
+              <img src="https://substackcdn.com/image/fetch/$s_!ng3G!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F55dd9d54-4350-4182-8ae7-bfdb79b131ab_500x565.jpeg" alt="Bayes Theorem formula" class="mx-auto mt-4 rounded-lg shadow-md">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Optimization -->
+      <div id="slide4" class="slide">
+        <div class="slide-content text-center">
+          <h1 class="text-5xl font-extrabold text-gray-900 mb-6">Optimization: The Quest for Perfection</h1>
+          <p class="text-xl text-gray-600 mb-8">This is the entire process of training your model to be the best it can be.</p>
+          <div class="p-6 bg-green-50 rounded-xl shadow-inner border border-green-200">
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">Gradient Descent</h2>
+            <p class="text-gray-700 leading-relaxed mb-4">Imagine your model is a hiker blindfolded at the top of a mountain. To get to the bottom, they just take small steps in the steepest downhill direction. That's Gradient Descent! It's how models find the parameters that give the lowest error.</p>
+            <p class="math">\( \theta_{j} := \theta_{j} - \alpha \frac{\partial}{\partial \theta_{j}} J(\theta) \)</p>
+            <img src="https://i.redd.it/9euoe42zwj641.jpg" alt="Gradient Descent illustration" class="mx-auto mt-4 rounded-lg shadow-md">
+            <p class="text-sm italic text-gray-500 mt-4">
+              "The process of a machine learning model becoming smarter."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Information Theory -->
+      <div id="slide5" class="slide">
+        <div class="slide-content text-center">
+          <h1 class="text-5xl font-extrabold text-gray-900 mb-6">Information Theory: What a Surprise!</h1>
+          <p class="text-xl text-gray-600 mb-8">This module teaches us how to measure the "surprise" in data and is used to train our models more effectively.</p>
+          <div class="flex flex-col md:flex-row items-center justify-around space-y-8 md:space-y-0 md:space-x-8">
+            <div class="flex-1 p-6 bg-red-50 rounded-xl shadow-inner border border-red-200">
+              <h2 class="text-3xl font-bold text-gray-800 mb-3">Entropy</h2>
+              <p class="text-gray-700 leading-relaxed mb-4"><strong>Entropy</strong> is a measure of uncertainty or randomness. A coin flip has high entropy (you don't know the outcome), while a biased coin with two heads has zero entropy (you know it will be heads).</p>
+              <p class="math">\( H(X) = -\sum_{i=1}^{n} P(x_i) \log_2 P(x_i) \)</p>
+              <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*sWzkt-L4icFfgzGM.png" alt="Entropy illustration" class="mx-auto mt-4 rounded-lg shadow-md">
+            </div>
+            <div class="flex-1 p-6 bg-red-50 rounded-xl shadow-inner border border-red-200">
+              <h2 class="text-3xl font-bold text-gray-800 mb-3">Cross-Entropy</h2>
+              <p class="text-gray-700 leading-relaxed mb-4"><strong>Cross-entropy</strong> is how we punish a model for making bad predictions. It's a loss function that measures the difference between our model's predictions and the actual truth. We want this value to be as low as possible!</p>
+              <p class="math">\( H(p, q) = -\sum_{i} p_i \log q_i \)</p>
+              <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*NxpBxnsFF5H4LhCkOnqFHQ.png" alt="Cross-Entropy illustration" class="mx-auto mt-4 rounded-lg shadow-md">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thank You Slide -->
+      <div id="thankyou-slide" class="slide">
+        <div class="slide-content text-center">
+          <h1 class="text-6xl font-extrabold text-green-700 mb-6">Thank You!</h1>
+          <p class="text-2xl text-gray-700 mb-6 italic">Stay curious & keep learning!</p>
+          <p class="text-xl text-gray-600 mb-6">Contact: <strong>+91 7550170339</strong></p>
+          <p class="text-xl text-gray-600 mb-6">Email: <strong>ishan.joshi2016@gmail.com</strong></p>
+          <div class="flex justify-center items-center space-x-6">
+            <img src="https://preview.redd.it/jo1op74w0t851.jpg?width=320&crop=smart&auto=webp&s=abcb5fce2d980d14ce638be48764b162969e117c" alt="AI Thank You Meme" class="w-64 rounded-xl shadow-lg">
+          </div>
+          <p class="text-sm text-gray-500 mt-4">"Mathematics is the gateway to smarter AI 🚀"</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="mt-8 flex justify-between">
+      <button id="prev-btn" class="button-nav" disabled>Previous</button>
+      <button id="next-btn" class="button-nav">Next</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = document.querySelectorAll('.slide');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      let currentSlideIndex = 0;
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+        updateButtons();
+      }
+
+      function updateButtons() {
+        prevBtn.disabled = currentSlideIndex === 0;
+        nextBtn.disabled = currentSlideIndex === slides.length - 1;
+      }
+
+      nextBtn.addEventListener('click', () => {
+        if (currentSlideIndex < slides.length - 1) {
+          currentSlideIndex++;
+          showSlide(currentSlideIndex);
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentSlideIndex > 0) {
+          currentSlideIndex--;
+          showSlide(currentSlideIndex);
+        }
+      });
+
+      // Initial setup
+      showSlide(currentSlideIndex);
+    });
+  </script>
+</body>
+</html>
